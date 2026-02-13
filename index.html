@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fact or Fake | Science Week 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --apple-black: #000000;
+            --apple-gray: #161617;
+            --apple-card: #1c1c1e;
+            --apple-blue: #0071e3;
+            --apple-text: #f5f5f7;
+            --apple-text-dim: #a1a1a6;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--apple-black);
+            color: var(--apple-text);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-text {
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+        }
+
+        .apple-button {
+            background-color: var(--apple-blue);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 980px;
+            font-weight: 500;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+        }
+
+        .apple-button:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+            box-shadow: 0 0 20px rgba(0, 113, 227, 0.4);
+        }
+
+        .glass-card {
+            background: var(--apple-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 28px;
+            transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ai-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .ai-input:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--apple-blue);
+            outline: none;
+        }
+
+        .algo-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--apple-blue);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            margin: 6rem 0;
+        }
+
+        /* Diagram Styling */
+        .diagram-container {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cycle-step {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--apple-text-dim);
+        }
+
+        @keyframes pulse-blue {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .pulse { animation: pulse-blue 2s infinite; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 w-full z-50">
+        <div class="max-w-6xl mx-auto px-6 h-12 flex items-center justify-between">
+            <div class="text-sm font-semibold tracking-tight">Science Week 2026</div>
+            <div class="hidden md:flex space-x-10 text-[12px] font-light text-gray-400">
+                <a href="#home" class="hover:text-white transition">Home</a>
+                <a href="#checker" class="hover:text-white transition">AI Checker</a>
+                <a href="#investigation" class="hover:text-white transition">Investigation</a>
+                <a href="#about" class="hover:text-white transition">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="min-h-screen flex items-center justify-center pt-20 px-6 text-center">
+        <div class="max-w-5xl mx-auto">
+            <p class="reveal text-blue-500 font-semibold mb-6 text-sm uppercase tracking-[0.2em]">English Core Investigation</p>
+            <h1 class="reveal hero-text mb-8">Fact or Fake.</h1>
+            <p class="reveal text-gray-400 text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed font-light delay-100">
+                How Influencers and Algorithms shape Information in Digital Media.
+            </p>
+            <div class="reveal mt-12 delay-200">
+                <a href="#investigation" class="apple-button">Explore Results</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- AI Checker Section -->
+    <section id="checker" class="py-32 px-6">
+        <div class="max-w-4xl mx-auto reveal">
+            <div class="glass-card p-8 md:p-16 text-center relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-64 h-64 bg-blue-600/10 rounded-full blur-[100px]"></div>
+                <div class="relative z-10">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/5 border border-white/10 mb-8">
+                        <i class="fas fa-brain text-blue-500 text-2xl"></i>
+                    </div>
+                    <h2 class="text-4xl font-bold mb-4">Neural Fact Check</h2>
+                    <textarea 
+                        id="newsInput" 
+                        rows="3" 
+                        placeholder="Paste digital content to verify..."
+                        class="ai-input w-full p-6 rounded-2xl text-lg mb-8 resize-none"
+                    ></textarea>
+                    <button onclick="checkFakeNews()" id="checkBtn" class="apple-button px-12 text-lg">Verify</button>
+                    <div id="loader" class="hidden mt-6">
+                        <div class="flex items-center justify-center space-x-2">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full pulse"></span>
+                            <span class="text-blue-500 text-sm font-medium tracking-wide">ANALYZING CREDIBILITY</span>
+                        </div>
+                    </div>
+                    <div id="resultContainer" class="mt-12 hidden text-left reveal">
+                        <div class="p-8 rounded-2xl bg-white/[0.03] border border-white/5">
+                            <p id="resultText" class="text-xl text-gray-200 leading-relaxed font-light"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investigation Section -->
+    <section id="investigation" class="py-32 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-24 reveal">
+            <h2 class="text-5xl md:text-6xl font-bold mb-8">Core Results</h2>
+            <div class="max-w-3xl mx-auto text-gray-400 text-xl leading-relaxed font-light">
+                An analysis of digital influence and algorithmic amplification.
+            </div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="reveal mb-32">
+            <div class="flex flex-col gap-12 items-start mb-16">
+                <div class="w-full">
+                    <span class="text-blue-500 font-bold text-xs tracking-widest uppercase mb-4 block">Question 01</span>
+                    <h3 class="text-3xl font-bold leading-tight mb-8">To what extent do influencers shape opinions and beliefs of young people?</h3>
+                    <div class="glass-card p-10 mb-12">
+                        <h4 class="text-gray-500 text-sm font-bold uppercase mb-4">Research Answer</h4>
+                        <p class="text-xl text-gray-300 font-light leading-relaxed mb-6">
+                            Influencers function as digital role models, establishing "parasocial relationships" that lead to high levels of trust. Because they share personal, relatable content, their audience often views them as authentic sources.
+                        </p>
+                        <p class="text-gray-400 font-light leading-relaxed">
+                            This trust allows them to significantly shape trends, consumer behavior, and social beliefs. However, this power also makes them effective conduits for disinformation, as the line between factual information, personal opinion, and paid advertising is often blurred.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visuals for Question 1 -->
+                <div class="w-full grid md:grid-cols-2 gap-8">
+                    <!-- Visual 1: Two-Step Flow -->
+                    <div class="diagram-container">
+                        <h4 class="text-center text-xs font-bold uppercase tracking-widest text-gray-500 mb-8">Visualizing: The Two-Step Flow</h4>
+                        <div class="flex flex-col items-center">
+                            <!-- Step 1: Media -->
+                            <div class="mb-6 flex flex-col items-center">
+                                <i class="fas fa-tv text-2xl text-gray-200 mb-2"></i>
+                                <span class="text-[10px] uppercase font-bold text-gray-600">Mass Media</span>
+                                <div class="mt-2 h-8 w-[1px] bg-gradient-to-b from-blue-500 to-transparent"></div>
+                            </div>
+                            <!-- Step 2: Opinion Leaders -->
+                            <div class="flex justify-center gap-12 mb-6">
+                                <div class="flex flex-col items-center">
+                                    <i class="fas fa-user-tie text-xl text-red-500 mb-1"></i>
+                                    <span class="text-[9px] uppercase text-red-500 font-bold">Influencer</span>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <i class="fas fa-user-tie text-xl text-red-500 mb-1"></i>
+                                    <span class="text-[9px] uppercase text-red-500 font-bold">Influencer</span>
+                                </div>
+                            </div>
+                            <!-- Arrows to Masses -->
+                            <div class="grid grid-cols-4 gap-4">
+                                <i class="fas fa-user text-xs text-green-500/50"></i>
+                                <i class="fas fa-user text-xs text-blue-500/50"></i>
+                                <i class="fas fa-user text-xs text-green-500/50"></i>
+                                <i class="fas fa-user text-xs text-blue-500/50"></i>
+                                <i class="fas fa-user text-xs text-green-500/50"></i>
+                                <i class="fas fa-user text-xs text-blue-500/50"></i>
+                                <i class="fas fa-user text-xs text-green-500/50"></i>
+                                <i class="fas fa-user text-xs text-blue-500/50"></i>
+                            </div>
+                            <p class="mt-6 text-[11px] text-gray-500 italic">"The Masses" influenced by filtered content.</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual 2: The Cycle -->
+                    <div class="diagram-container">
+                        <h4 class="text-center text-xs font-bold uppercase tracking-widest text-gray-500 mb-8">How Influencers Shape Opinions</h4>
+                        <div class="grid grid-cols-2 gap-3 h-full">
+                            <div class="cycle-step border-blue-500/30 text-blue-400">01. Influencer posts content</div>
+                            <div class="cycle-step border-yellow-500/30 text-yellow-400">02. Algorithm pushes content</div>
+                            <div class="cycle-step border-green-500/30 text-green-400">03. Followers view as "Authentic"</div>
+                            <div class="cycle-step border-orange-500/30 text-orange-400">04. Engagement (Likes/Comments)</div>
+                            <div class="cycle-step border-purple-500/30 text-purple-400">05. Beliefs & Decisions influenced</div>
+                            <div class="cycle-step border-red-500/30 text-red-400">06. Content shared with others</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Question 2 -->
+        <div class="reveal mb-12">
+            <div class="flex flex-col md:flex-row gap-12 items-start">
+                <div class="md:w-1/3">
+                    <span class="text-blue-500 font-bold text-xs tracking-widest uppercase mb-4 block">Question 02</span>
+                    <h3 class="text-3xl font-bold leading-tight">What role do algorithms play in amplifying influencer content?</h3>
+                </div>
+                <div class="md:w-2/3 glass-card p-10">
+                    <h4 class="text-gray-500 text-sm font-bold uppercase mb-4">Research Answer</h4>
+                    <p class="text-xl text-gray-300 font-light leading-relaxed mb-6">
+                        Algorithms are not neutral; they are active amplifiers. They prioritize engagement and personalization to maximize user time on the platform.
+                    </p>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        By using complex recommendation systems, algorithms create "Filter Bubbles" that confirm existing biases and push specific influencers' narratives into the viral sphere.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Algorithm Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="glass-card p-8 reveal">
+                <span class="algo-tag">Mechanism 01</span>
+                <h4 class="text-lg font-semibold mb-3">Personalization</h4>
+                <p class="text-sm text-gray-500 font-light leading-relaxed">
+                    Analyzing behavior to recommend content that matches specific interests.
+                </p>
+            </div>
+            <div class="glass-card p-8 reveal" style="transition-delay: 100ms;">
+                <span class="algo-tag">Mechanism 02</span>
+                <h4 class="text-lg font-semibold mb-3">Engagement</h4>
+                <p class="text-sm text-gray-500 font-light leading-relaxed">
+                    Prioritizing content that generates high interaction, creating a snowball effect.
+                </p>
+            </div>
+            <div class="glass-card p-8 reveal" style="transition-delay: 200ms;">
+                <span class="algo-tag">Mechanism 03</span>
+                <h4 class="text-lg font-semibold mb-3">Filter Bubbles</h4>
+                <p class="text-sm text-gray-500 font-light leading-relaxed">
+                    Strengthening confirmation bias by limiting exposure to diverse views.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Footer -->
+    <footer id="about" class="py-32 border-t border-white/5 px-6">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <h3 class="text-sm font-bold text-gray-600 uppercase tracking-widest mb-12">Project Metadata</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-left border border-white/10 p-10 rounded-3xl bg-white/[0.01]">
+                <div>
+                    <span class="block text-blue-500 text-[10px] font-bold mb-2">TEACHER</span>
+                    <span class="text-gray-300">Siebert</span>
+                </div>
+                <div>
+                    <span class="block text-blue-500 text-[10px] font-bold mb-2">SUBJECT</span>
+                    <span class="text-gray-300">English</span>
+                </div>
+                <div class="col-span-2">
+                    <span class="block text-blue-500 text-[10px] font-bold mb-2">FRAMEWORK</span>
+                    <span class="text-gray-300">Fact or Fake - Science Week 2026</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const apiKey = "AIzaSyA7m-u5TeDyCam-FXGpbau0sPSGyudFY7M"; 
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+
+        async function checkFakeNews() {
+            const input = document.getElementById('newsInput').value;
+            const btn = document.getElementById('checkBtn');
+            const loader = document.getElementById('loader');
+            const resultContainer = document.getElementById('resultContainer');
+            const resultText = document.getElementById('resultText');
+
+            if (!input.trim()) return;
+            if (!apiKey) {
+                resultText.innerText = "Error: API Key is missing.";
+                resultContainer.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            loader.classList.remove('hidden');
+            resultContainer.classList.add('hidden');
+
+            const systemPrompt = "Analyze the text as a fact-checker. Provide a response in English. Format: [RATING] followed by 1 short sentence.";
+            
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: input }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+
+                const data = await response.json();
+                resultText.innerText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Analysis failed.";
+                resultContainer.classList.remove('hidden');
+            } catch (error) {
+                resultText.innerText = "Error connecting to AI.";
+                resultContainer.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                loader.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
